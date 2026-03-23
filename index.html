@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LevelUp — Gamify Your Life</title>
+  <meta name="description" content="LevelUp — RPG-style gamified productivity app. Level up your life." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+
+<!-- ================================================
+     ANIMATED BACKGROUND
+     ================================================ -->
+<div class="bg-canvas">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+  <div class="bg-grid"></div>
+</div>
+<div class="bg-noise"></div>
+
+<!-- ================================================
+     MAIN APP
+     ================================================ -->
+<div id="app">
+
+  <!-- ============================================
+       ONBOARDING SCREEN
+       ============================================ -->
+  <div id="onboarding-screen" class="screen">
+    <div class="onboarding-container">
+
+      <!-- Logo -->
+      <div class="onboarding-logo">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-title">LevelUp</div>
+        <div class="logo-tagline">Level Up Your Reality</div>
+      </div>
+
+      <!-- Welcome Text -->
+      <div class="onboarding-welcome">
+        <div class="welcome-title">// WELCOME TO LEVELUP</div>
+        <div class="welcome-sub">Create your character and begin your journey</div>
+      </div>
+
+      <!-- Form Card -->
+      <form class="onboarding-card" id="onboarding-form" novalidate>
+
+        <!-- Name Input -->
+        <div class="form-group">
+          <label class="form-label" for="char-name">
+            <i class="fa-solid fa-user"></i> &nbsp;Character Name
+          </label>
+          <input
+            type="text"
+            id="char-name"
+            class="form-input"
+            placeholder="Enter your warrior name..."
+            maxlength="30"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <!-- Avatar Select -->
+        <div class="form-group">
+          <label class="form-label">
+            <i class="fa-solid fa-person"></i> &nbsp;Choose Your Avatar
+          </label>
+          <div class="avatar-grid">
+            <label class="avatar-option">
+              <input type="radio" name="avatar" value="male" checked />
+              <div class="avatar-card">
+                <div class="avatar-emoji">👨‍💻</div>
+                <div class="avatar-label">Warrior</div>
+              </div>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="avatar" value="female" />
+              <div class="avatar-card">
+                <div class="avatar-emoji">👩‍💻</div>
+                <div class="avatar-label">Mage</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary">
+          <i class="fa-solid fa-rocket"></i>
+          Start Your Journey
+        </button>
+
+      </form>
+
+    </div>
+  </div><!-- /onboarding-screen -->
+
+
+  <!-- ============================================
+       MAIN SCREEN
+       ============================================ -->
+  <div id="main-screen" class="screen">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a class="nav-logo" href="#">
+        <div class="nav-logo-icon">⚡</div>
+        <span class="nav-logo-text">LevelUp</span>
+      </a>
+
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-panel="dashboard">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-tab" data-panel="quests">
+          <i class="fa-solid fa-scroll"></i>
+          <span>Quests</span>
+        </button>
+        <button class="nav-tab" data-panel="skills">
+          <i class="fa-solid fa-dna"></i>
+          <span>Skills</span>
+        </button>
+        <button class="nav-tab" data-panel="how">
+          <i class="fa-solid fa-book-open"></i>
+          <span>How It Works</span>
+        </button>
+        <button class="nav-tab" data-panel="about">
+          <i class="fa-solid fa-user-astronaut"></i>
+          <span>About</span>
+        </button>
+        <button class="nav-tab" data-panel="settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+      <!-- ==========================================
+           DASHBOARD PANEL
+           ========================================== -->
+      <div id="dashboard-panel" class="panel active">
+
+        <!-- Motivational Quote -->
+        <div class="quote-card" id="quote-card" title="Click for new quote">
+          <div class="quote-text" id="quote-text">Push yourself, because no one else is going to do it for you.</div>
+          <div class="quote-author" id="quote-author">— Unknown</div>
+        </div>
+
+        <!-- Hero Card -->
+        <div class="hero-card">
+          <div class="hero-card-inner">
+            <div class="hero-avatar-wrap">
+              <div class="hero-avatar" id="hero-avatar">👨‍💻</div>
+              <div class="level-badge" id="level-badge">LVL 1</div>
+            </div>
+            <div class="hero-info">
+              <div class="hero-name" id="hero-name">Warrior</div>
+              <div class="hero-class" id="hero-class">Novice Adventurer</div>
+
+              <!-- XP Bar -->
+              <div class="xp-section">
+                <div class="xp-labels">
+                  <span class="xp-label"><i class="fa-solid fa-bolt"></i> Experience Points</span>
+                  <span class="xp-value" id="xp-value">0 / 100 XP</span>
+                </div>
+                <div class="xp-bar-track">
+                  <div class="xp-bar-fill" id="xp-bar-fill"></div>
+                </div>
+              </div>
+
+              <!-- Quick Stats -->
+              <div class="hero-stats-row">
+                <div class="hero-stat">
+                  <span class="hero-stat-icon">🔥</span>
+                  <div class="hero-stat-info">
+                    <div class="hero-stat-val" id="daily-streak">1</div>
+                    <div class="hero-stat-name">Streak</div>
+                  </div>
+                </div>
+                <div class="hero-stat">
+                  <span class="hero-stat-icon">⚡</span>
+                  <div class="hero-stat-info">
+                    <div class="hero-stat-val" id="daily-xp-today">0 XP</div>
+                    <div class="hero-stat-name">Today</div>
+                  </div>
+                </div>
+                <div class="hero-stat">
+                  <span class="hero-stat-icon">✅</span>
+                  <div class="hero-stat-info">
+                    <div class="hero-stat-val" id="daily-quests">0 Done</div>
+                    <div class="hero-stat-name">Quests</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attribute Stats -->
+        <div class="section-title">Attributes</div>
+        <div class="stats-grid">
+          <div class="stat-card intelligence">
+            <div class="stat-icon-wrap">🧠</div>
+            <div class="stat-name">Intelligence</div>
+            <div class="stat-value" id="stat-intel">1</div>
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill" id="stat-bar-intel"></div>
+            </div>
+          </div>
+          <div class="stat-card strength">
+            <div class="stat-icon-wrap">💪</div>
+            <div class="stat-name">Strength</div>
+            <div class="stat-value" id="stat-str">1</div>
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill" id="stat-bar-str"></div>
+            </div>
+          </div>
+          <div class="stat-card discipline">
+            <div class="stat-icon-wrap">⚡</div>
+            <div class="stat-name">Discipline</div>
+            <div class="stat-value" id="stat-disc">1</div>
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill" id="stat-bar-disc"></div>
+            </div>
+          </div>
+          <div class="stat-card focus">
+            <div class="stat-icon-wrap">🎯</div>
+            <div class="stat-name">Focus</div>
+            <div class="stat-value" id="stat-foc">1</div>
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill" id="stat-bar-foc"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Overview -->
+        <div class="section-title">Daily Overview</div>
+        <div class="daily-row">
+          <div class="daily-card streak">
+            <div class="daily-icon">🔥</div>
+            <div class="daily-info">
+              <div class="daily-val" id="dash-streak">1</div>
+              <div class="daily-label">Day Streak</div>
+            </div>
+          </div>
+          <div class="daily-card xp-today">
+            <div class="daily-icon">⚡</div>
+            <div class="daily-info">
+              <div class="daily-val" id="dash-xp-today">0</div>
+              <div class="daily-label">XP Today</div>
+            </div>
+          </div>
+          <div class="daily-card quests">
+            <div class="daily-icon">⚔️</div>
+            <div class="daily-info">
+              <div class="daily-val" id="dash-quests-done">0</div>
+              <div class="daily-label">Quests Done</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /dashboard-panel -->
+
+
+      <!-- ==========================================
+           QUESTS PANEL
+           ========================================== -->
+      <div id="quests-panel" class="panel">
+
+        <!-- Add Quest -->
+        <div class="add-quest-card">
+          <div class="section-title">New Quest</div>
+          <form id="quest-form" novalidate>
+            <div class="quest-form">
+              <div class="quest-form-fields">
+                <div class="form-group">
+                  <input
+                    type="text"
+                    id="quest-title"
+                    class="form-input"
+                    placeholder="Enter quest name..."
+                    maxlength="80"
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <select id="quest-difficulty" class="select-input form-input" title="Quest Difficulty">
+                    <option value="easy">🟢 Easy (+20 XP)</option>
+                    <option value="medium" selected>🔵 Medium (+50 XP)</option>
+                    <option value="hard">🟣 Hard (+100 XP)</option>
+                    <option value="legendary">🟡 Legendary (+200 XP)</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-solid fa-plus"></i> Add
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="quests-layout">
+
+          <!-- Quest List -->
+          <div>
+            <div class="section-title">Active Quests</div>
+            <div class="quest-list" id="quest-list-container">
+              <div class="empty-state">
+                <div class="empty-icon">⚔️</div>
+                <div class="empty-title">No Quests Yet</div>
+                <div class="empty-sub">Create your first quest above to start earning XP!</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="quest-sidebar">
+            <div class="section-title">Quest Stats</div>
+            <div class="quest-stats-card">
+              <div class="q-stat-row">
+                <span class="q-stat-label">📋 Total Quests</span>
+                <span class="q-stat-val" id="qs-total">0</span>
+              </div>
+              <div class="q-stat-row">
+                <span class="q-stat-label">✅ Completed</span>
+                <span class="q-stat-val" id="qs-done">0</span>
+              </div>
+              <div class="q-stat-row">
+                <span class="q-stat-label">⚡ XP Earned</span>
+                <span class="q-stat-val" id="qs-xp">0 XP</span>
+              </div>
+              <div class="q-stat-row">
+                <span class="q-stat-label">🌟 Legendary</span>
+                <span class="q-stat-val" id="qs-legendary">0</span>
+              </div>
+            </div>
+
+            <!-- XP Guide -->
+            <div class="section-title">XP Rewards</div>
+            <div class="quest-stats-card">
+              <div class="q-stat-row">
+                <span class="q-stat-label">🟢 Easy Quest</span>
+                <span class="q-stat-val">+20 XP</span>
+              </div>
+              <div class="q-stat-row">
+                <span class="q-stat-label">🔵 Medium Quest</span>
+                <span class="q-stat-val">+50 XP</span>
+              </div>
+              <div class="q-stat-row">
+                <span class="q-stat-label">🟣 Hard Quest</span>
+                <span class="q-stat-val">+100 XP</span>
+              </div>
+              <div class="q-stat-row">
+                <span class="q-stat-label">🟡 Legendary</span>
+                <span class="q-stat-val">+200 XP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /quests-panel -->
+
+
+      <!-- ==========================================
+           SKILLS PANEL
+           ========================================== -->
+      <div id="skills-panel" class="panel">
+
+        <div class="section-title">Character Skills</div>
+
+        <div class="skills-grid">
+
+          <!-- Intelligence -->
+          <div class="skill-card intel">
+            <div class="skill-header">
+              <div class="skill-title-wrap">
+                <div class="skill-icon">🧠</div>
+                <div class="skill-name">Intelligence</div>
+              </div>
+              <div class="skill-level-badge" id="skill-level-intelligence">Lv.1</div>
+            </div>
+            <div class="skill-xp-info">
+              <span class="skill-xp-text" id="skill-xp-intelligence">0 / 50 XP</span>
+              <span class="skill-pct" id="skill-pct-intelligence">0%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" id="skill-bar-intelligence"></div>
+            </div>
+            <div class="skill-desc">Grows when you complete <strong>Medium</strong> quests. Sharpens your mind, problem-solving, and learning abilities.</div>
+          </div>
+
+          <!-- Strength -->
+          <div class="skill-card strength">
+            <div class="skill-header">
+              <div class="skill-title-wrap">
+                <div class="skill-icon">💪</div>
+                <div class="skill-name">Strength</div>
+              </div>
+              <div class="skill-level-badge" id="skill-level-strength">Lv.1</div>
+            </div>
+            <div class="skill-xp-info">
+              <span class="skill-xp-text" id="skill-xp-strength">0 / 50 XP</span>
+              <span class="skill-pct" id="skill-pct-strength">0%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" id="skill-bar-strength"></div>
+            </div>
+            <div class="skill-desc">Grows when you complete <strong>Legendary</strong> quests. Builds raw power, resilience, and the ability to tackle massive challenges.</div>
+          </div>
+
+          <!-- Discipline -->
+          <div class="skill-card disc">
+            <div class="skill-header">
+              <div class="skill-title-wrap">
+                <div class="skill-icon">⚡</div>
+                <div class="skill-name">Discipline</div>
+              </div>
+              <div class="skill-level-badge" id="skill-level-discipline">Lv.1</div>
+            </div>
+            <div class="skill-xp-info">
+              <span class="skill-xp-text" id="skill-xp-discipline">0 / 50 XP</span>
+              <span class="skill-pct" id="skill-pct-discipline">0%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" id="skill-bar-discipline"></div>
+            </div>
+            <div class="skill-desc">Grows when you complete <strong>Hard</strong> quests. Forges your willpower, consistency, and ability to push through resistance.</div>
+          </div>
+
+          <!-- Focus -->
+          <div class="skill-card focus">
+            <div class="skill-header">
+              <div class="skill-title-wrap">
+                <div class="skill-icon">🎯</div>
+                <div class="skill-name">Focus</div>
+              </div>
+              <div class="skill-level-badge" id="skill-level-focus">Lv.1</div>
+            </div>
+            <div class="skill-xp-info">
+              <span class="skill-xp-text" id="skill-xp-focus">0 / 50 XP</span>
+              <span class="skill-pct" id="skill-pct-focus">0%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" id="skill-bar-focus"></div>
+            </div>
+            <div class="skill-desc">Grows when you complete <strong>Easy</strong> quests. Trains your attention, mindfulness, and ability to stay locked in on goals.</div>
+          </div>
+
+        </div><!-- /skills-grid -->
+
+      </div><!-- /skills-panel -->
+
+
+      <!-- ==========================================
+           HOW IT WORKS PANEL
+           ========================================== -->
+      <div id="how-panel" class="panel">
+
+        <div class="section-title">The LevelUp System</div>
+
+        <div class="how-grid">
+
+          <div class="how-card">
+            <div class="how-icon">⚡</div>
+            <div class="how-title">XP System</div>
+            <div class="how-text">
+              Every quest you complete earns you Experience Points (XP). Easy quests give 20 XP, Medium gives 50 XP, Hard gives 100 XP, and Legendary quests reward a massive 200 XP. XP fuels your character's growth and determines your level.
+            </div>
+          </div>
+
+          <div class="how-card">
+            <div class="how-icon">🏆</div>
+            <div class="how-title">Level System</div>
+            <div class="how-text">
+              As you accumulate XP, your character levels up from Novice Adventurer all the way to LEVEL LEGEND at Level 20. Each new level requires progressively more XP — the higher you climb, the harder the grind, but the greater the glory.
+            </div>
+          </div>
+
+          <div class="how-card">
+            <div class="how-icon">🔥</div>
+            <div class="how-title">Streak System</div>
+            <div class="how-text">
+              Return to LevelUp every day to maintain your streak. Missing a day resets your streak back to 1. Building and maintaining a long streak is a testament to your discipline and consistency — the ultimate measure of a true warrior.
+            </div>
+          </div>
+
+          <div class="how-card">
+            <div class="how-icon">🧠</div>
+            <div class="how-title">Skills Growth</div>
+            <div class="how-text">
+              Each quest difficulty is linked to a specific skill. Easy quests build Focus, Medium builds Intelligence, Hard builds Discipline, and Legendary builds Strength. Diversify your quests to grow a balanced, formidable character.
+            </div>
+          </div>
+
+        </div><!-- /how-grid -->
+
+        <!-- XP Table -->
+        <div class="xp-table">
+          <div class="xp-table-title">
+            <i class="fa-solid fa-table"></i>
+            Quest XP Rewards
+          </div>
+          <div class="xp-rows">
+            <div class="xp-row">
+              <div class="xp-row-icon">🟢</div>
+              <div class="xp-row-diff">Easy</div>
+              <div class="xp-row-val">+20 XP</div>
+              <div class="xp-row-desc">Builds Focus</div>
+            </div>
+            <div class="xp-row">
+              <div class="xp-row-icon">🔵</div>
+              <div class="xp-row-diff">Medium</div>
+              <div class="xp-row-val">+50 XP</div>
+              <div class="xp-row-desc">Builds Intelligence</div>
+            </div>
+            <div class="xp-row">
+              <div class="xp-row-icon">🟣</div>
+              <div class="xp-row-diff">Hard</div>
+              <div class="xp-row-val">+100 XP</div>
+              <div class="xp-row-desc">Builds Discipline</div>
+            </div>
+            <div class="xp-row">
+              <div class="xp-row-icon">🟡</div>
+              <div class="xp-row-diff">Legendary</div>
+              <div class="xp-row-val">+200 XP</div>
+              <div class="xp-row-desc">Builds Strength</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level Path -->
+        <div class="section-title">Level Progression</div>
+        <div class="xp-table">
+          <div>
+            <div class="xp-row"><div class="xp-row-diff">Lv.1</div><div class="xp-row-desc">Novice</div></div>
+            <div class="xp-row"><div class="xp-row-diff">Lv.5</div><div class="xp-row-desc">Explorer</div></div>
+            <div class="xp-row"><div class="xp-row-diff">Lv.10</div><div class="xp-row-desc">Master</div></div>
+            <div class="xp-row"><div class="xp-row-diff">Lv.15</div><div class="xp-row-desc">Divine</div></div>
+            <div class="xp-row"><div class="xp-row-diff">Lv.20</div><div class="xp-row-desc">Level Legend</div></div>
+          </div>
+        </div>
+
+      </div><!-- /how-panel -->
+
+
+      <!-- ==========================================
+           ABOUT PANEL
+           ========================================== -->
+      <div id="about-panel" class="panel">
+
+        <!-- Creator Hero -->
+        <div class="about-hero">
+          <div class="creator-avatar">👨‍🚀</div>
+          <div class="creator-name">Armaanjot Singh</div>
+          <div class="creator-title">// Creator & Developer</div>
+          <div class="creator-quote">
+            Turning real-life actions into a game of growth and self-mastery.
+          </div>
+        </div>
+
+        <!-- Traits -->
+        <div class="about-traits">
+          <div class="trait-card">
+            <div class="trait-icon">💻</div>
+            <div>
+              <div class="trait-title">Passionate Developer</div>
+              <div class="trait-text">Focused on crafting modern, user-friendly, and impactful applications that push the boundaries of what's possible on the web.</div>
+            </div>
+          </div>
+          <div class="trait-card">
+            <div class="trait-icon">🎮</div>
+            <div>
+              <div class="trait-title">Gamification Architect</div>
+              <div class="trait-text">Designed LevelUp to bridge the gap between game mechanics and real-life productivity — making self-improvement addictive.</div>
+            </div>
+          </div>
+          <div class="trait-card">
+            <div class="trait-icon">🚀</div>
+            <div>
+              <div class="trait-title">Tech Visionary</div>
+              <div class="trait-text">Interested in combining cutting-edge technology with real-life productivity systems to help people unlock their true potential.</div>
+            </div>
+          </div>
+          <div class="trait-card">
+            <div class="trait-icon">⚡</div>
+            <div>
+              <div class="trait-title">Discipline Advocate</div>
+              <div class="trait-text">Built this project from the ground up with one core belief: discipline, tracked and gamified, can transform ordinary people into extraordinary ones.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Info -->
+        <div class="quote-card">
+          <div class="quote-text">
+            LevelUp was born from the belief that self-improvement should feel as engaging and rewarding as your favorite RPG. Every feature — the XP system, the skill trees, the streak tracking — was designed to make becoming a better version of yourself feel like the greatest adventure of your life.
+          </div>
+          <div class="quote-author">— Armaanjot Singh, Creator of LevelUp</div>
+        </div>
+
+      </div><!-- /about-panel -->
+
+
+      <!-- ==========================================
+           SETTINGS PANEL
+           ========================================== -->
+      <div id="settings-panel" class="panel">
+
+        <div class="section-title">Settings</div>
+
+        <div class="settings-grid">
+
+          <!-- Profile -->
+          <div class="settings-card">
+            <div class="settings-card-title">
+              <i class="fa-solid fa-user"></i>
+              Profile
+            </div>
+            <div class="settings-form">
+              <div class="form-group">
+                <label class="form-label">Character Name</label>
+                <input
+                  type="text"
+                  id="settings-name"
+                  class="form-input"
+                  placeholder="Your warrior name..."
+                  maxlength="30"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Avatar</label>
+                <div class="avatar-grid">
+                  <label class="avatar-option">
+                    <input type="radio" name="settings-avatar" value="male" />
+                    <div class="avatar-card">
+                      <div class="avatar-emoji">👨‍💻</div>
+                      <div class="avatar-label">Warrior</div>
+                    </div>
+                  </label>
+                  <label class="avatar-option">
+                    <input type="radio" name="settings-avatar" value="female" />
+                    <div class="avatar-card">
+                      <div class="avatar-emoji">👩‍💻</div>
+                      <div class="avatar-label">Mage</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <button id="save-settings-btn" class="btn btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Changes
+              </button>
+            </div>
+          </div>
+
+          <!-- Stats Overview -->
+          <div class="settings-card">
+            <div class="settings-card-title">
+              <i class="fa-solid fa-chart-bar"></i>
+              Account Overview
+            </div>
+            <div>
+              <div class="q-stat-row">
+                <span class="q-stat-label">⚡ Total XP</span>
+                <span class="q-stat-val" id="settings-total-xp">—</span>
+              </div>
+              <div class="q-stat-row">
+                <span class="q-stat-label">🏆 Current Level</span>
+                <span class="q-stat-val" id="settings-level">—</span>
+              </div>
+              <div class="q-stat-row">
+                <span class="q-stat-label">🔥 Streak</span>
+                <span class="q-stat-val" id="settings-streak">—</span>
+              </div>
+              <div class="q-stat-row">
+                <span class="q-stat-label">📋 Total Quests</span>
+                <span class="q-stat-val" id="settings-quests">—</span>
+              </div>
+              <div class="q-stat-row">
+                <span class="q-stat-label">✅ Completed</span>
+                <span class="q-stat-val" id="settings-done">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="reset-zone">
+            <div class="reset-info">
+              <div class="reset-title"><i class="fa-solid fa-triangle-exclamation"></i> Danger Zone</div>
+              <div class="reset-desc">Reset all progress. This action cannot be undone. Your character will be permanently deleted.</div>
+            </div>
+            <button id="reset-btn" class="btn btn-danger btn-sm">
+              <i class="fa-solid fa-trash"></i>
+              Reset All Progress
+            </button>
+          </div>
+
+        </div><!-- /settings-grid -->
+
+      </div><!-- /settings-panel -->
+
+    </div><!-- /main-content -->
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-main">
+        Crafted with passion and precision <span class="footer-heart">❤️</span> Built by Armaanjot Singh
+      </div>
+      <div class="footer-quote">
+        "Your life is your greatest game. Play it wisely."
+      </div>
+    </footer>
+
+  </div><!-- /main-screen -->
+
+</div><!-- /app -->
+
+
+<!-- ================================================
+     XP POPUP
+     ================================================ -->
+<div class="xp-popup" id="xp-popup">
+  <div class="xp-popup-amount">+50 XP</div>
+  <div class="xp-popup-label">Quest Complete!</div>
+</div>
+
+
+<!-- ================================================
+     LEVEL UP OVERLAY
+     ================================================ -->
+<div class="levelup-overlay" id="levelup-overlay">
+  <div class="levelup-content">
+    <div class="levelup-burst">🌟</div>
+    <div class="levelup-title">// LEVEL UP!</div>
+    <div class="levelup-level" id="levelup-level-text">LEVEL 2</div>
+    <div class="levelup-char-title"></div>
+    <button class="btn btn-primary levelup-dismiss" onclick="dismissLevelUp()">
+      <i class="fa-solid fa-forward"></i>
+      Continue Journey
+    </button>
+  </div>
+</div>
+
+
+<!-- ================================================
+     RESET MODAL
+     ================================================ -->
+<div class="modal-overlay" id="reset-modal">
+  <div class="modal">
+    <div class="modal-icon">⚠️</div>
+    <div class="modal-title">Reset All Progress?</div>
+    <div class="modal-text">
+      Are you sure you want to erase all your progress?<br/>
+      Your character, XP, quests, and streak will be permanently deleted. This cannot be undone.
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="reset-cancel">
+        <i class="fa-solid fa-xmark"></i>
+        Cancel
+      </button>
+      <button class="btn btn-danger" id="reset-confirm">
+        <i class="fa-solid fa-trash"></i>
+        Yes, Reset
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Script -->
+<script src="js/app.js"></script>
+
+<!-- Patch: Wire up Settings panel stats & level-up text -->
+<script>
+  // Patch renderDashboard to also update extra elements
+  const _origShowPanel = showPanel;
+  window.showPanel = function(id) {
+    _origShowPanel(id);
+    if (id === 'settings') {
+      document.getElementById('settings-total-xp') && (document.getElementById('settings-total-xp').textContent = state.xp + ' XP');
+      document.getElementById('settings-level') && (document.getElementById('settings-level').textContent = 'Level ' + state.level);
+      document.getElementById('settings-streak') && (document.getElementById('settings-streak').textContent = state.streak + ' days');
+      document.getElementById('settings-quests') && (document.getElementById('settings-quests').textContent = state.tasks.length);
+      document.getElementById('settings-done') && (document.getElementById('settings-done').textContent = state.tasks.filter(t => t.completed).length);
+    }
+    if (id === 'dashboard') {
+      const ds = document.getElementById('dash-streak');
+      const dxp = document.getElementById('dash-xp-today');
+      const dq = document.getElementById('dash-quests-done');
+      if (ds) ds.textContent = state.streak;
+      if (dxp) dxp.textContent = state.dailyXP;
+      if (dq) dq.textContent = state.tasks.filter(t => t.completed).length;
+    }
+  };
+
+  // Patch showLevelUp to update the level text element correctly
+  const _origShowLevelUp = showLevelUp;
+  window.showLevelUp = function(level) {
+    const el = document.getElementById('levelup-level-text');
+    if (el) el.textContent = 'LEVEL ' + level;
+    _origShowLevelUp(level);
+  };
+</script>
+
+</body>
+</html>
